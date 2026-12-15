@@ -6,7 +6,7 @@ The whole thing runs end to end in about three seconds against a local mock serv
 
 **All data here is fictional.** "Bramblewood Fabrication" (company `BWF`) is a made-up metal fabricator. Every customer, part, employee and dollar figure is generated from a fixed random seed by [`mock_server/generate.py`](mock_server/generate.py). No data, queries or code from any real company were used.
 
-**"Epicor-style", not Epicor.** The client follows the publicly documented shape of the Kinetic REST v2 API: OData business-object endpoints, BAQ endpoints, API key plus user authentication, `$select`/`$filter`/`$top`/`$skip` paging. Table and field names follow Kinetic's conventions (`JobHead`, `LaborDtl`, `PartTran`, `OrderRel` …) and are simplified where noted below. The mock server is my own implementation for testing, not Epicor software.
+**"Epicor-style", not Epicor.** The client follows the publicly documented shape of the Kinetic REST v2 API: OData business-object endpoints, BAQ endpoints, API key plus user authentication, `$select`/`$filter`/`$top`/`$skip` paging. Table and field names follow Kinetic's conventions (`JobHead`, `LaborDtl`, `PartTran`, `OrderRel` …) and are simplified where noted below. The mock server is an independent implementation written for testing, not Epicor software.
 
 ## Try it
 
@@ -109,7 +109,7 @@ python -m epicor_toolkit report --as-of 2026-12-01
 
 You would need to create the eight `TK-*` BAQs in Kinetic (their columns are listed in `epicor_toolkit/extract.py` and the mock server) and an API key scoped to them.
 
-## What I'd add before production
+## Next steps before production
 
 - **Deleted rows.** Incremental loads catch new and changed rows inside the lookback window, but not deletions. A weekly full reload or a key comparison against `SysRevID` would cover it.
 - **Real cost detail.** The sample keeps standard costs on `Part`. Real Kinetic costs live in `PartCost` per cost method, and job actuals come from `JobAsmbl`/`JobOper`/`JobMtl` rollups with more nuance (subcontract, outside operations, multiple assemblies).
@@ -134,3 +134,7 @@ python -m pytest
 40 tests in about seven seconds. They cover paging at several page sizes, retry and backoff behavior, auth failures, OData filter parsing, full and incremental loads (including a corrected row arriving late), and the report numbers themselves: OTD and efficiency are recomputed independently in Python from the raw data and compared, and each planted problem above is checked to show up where it should.
 
 Built with Python 3.11+, DuckDB and requests.
+
+---
+
+Part of the portfolio of Nicholas Kimber, systems analyst and Power BI developer: [project write-up](https://nicholas-bi.github.io/portfolio-site/projects/epicor-toolkit.html) · [portfolio site](https://nicholas-bi.github.io/portfolio-site/).
