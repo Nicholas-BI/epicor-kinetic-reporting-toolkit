@@ -8,6 +8,10 @@ The whole thing runs end to end in about three seconds against a local mock serv
 
 **"Epicor-style", not Epicor.** The client follows the publicly documented shape of the Kinetic REST v2 API: OData business-object endpoints, BAQ endpoints, API key plus user authentication, `$select`/`$filter`/`$top`/`$skip` paging. Table and field names follow Kinetic's conventions (`JobHead`, `LaborDtl`, `PartTran`, `OrderRel` …) and are simplified where noted below. The mock server is an independent implementation written for testing, not Epicor software.
 
+![Plant report written by the demo](docs/images/epicor-plant-report.png)
+
+*The self-contained plant report the demo writes.*
+
 ## Try it
 
 ```bash
