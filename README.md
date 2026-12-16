@@ -1,5 +1,7 @@
 # Epicor Kinetic reporting toolkit
 
+[![tests](https://github.com/Nicholas-BI/epicor-kinetic-reporting-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Nicholas-BI/epicor-kinetic-reporting-toolkit/actions/workflows/ci.yml) **Python 3.12 · DuckDB · OData/REST** · [Project write-up](https://nicholas-bi.github.io/portfolio-site/projects/epicor-toolkit.html) · Part of [Nicholas Kimber's portfolio](https://nicholas-bi.github.io/portfolio-site/)
+
 A working Python toolkit that pulls manufacturing data out of an Epicor Kinetic–style REST API, lands it in DuckDB, and builds the five reports a plant manager asks for first: **on-time delivery, job cost variance, WIP aging, inventory turns and labor efficiency**. It finishes with a one-page HTML report that says where to look.
 
 The whole thing runs end to end in about three seconds against a local mock server, with no accounts or licenses needed. Every number in the reports is checked by a test.
@@ -142,3 +144,7 @@ Built with Python 3.11+, DuckDB and requests.
 ---
 
 Part of the portfolio of Nicholas Kimber, systems analyst and Power BI developer: [project write-up](https://nicholas-bi.github.io/portfolio-site/projects/epicor-toolkit.html) · [portfolio site](https://nicholas-bi.github.io/portfolio-site/).
+
+## Author
+
+Built by Nicholas Kimber, systems analyst and Power BI developer. More projects and my resume are on my [portfolio site](https://nicholas-bi.github.io/portfolio-site/), and I'm on [LinkedIn](https://www.linkedin.com/in/nicholas-kimber-12b73a276).
